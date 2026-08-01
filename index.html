@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comida Cinema - Cardápio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- MODAL DE LOGIN -->
+  <div id="login-modal" class="modal-overlay active">
+    <div class="modal-card glass-card">
+      <h2 style="margin-bottom: 8px; text-align: center;"><i class="fa-solid fa-film"></i> Comida Cinema</h2>
+      <p style="text-align: center; color: var(--text-muted); margin-bottom: 20px;">Faça login para realizar seu pedido</p>
+      <form id="login-form">
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; font-size: 0.85rem; margin-bottom: 5px;">Seu Nome:</label>
+          <input type="text" id="login-name" required placeholder="Digite seu nome..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: var(--text-main);">
+        </div>
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; font-size: 0.85rem; margin-bottom: 5px;">Senha do Cinema:</label>
+          <input type="password" id="login-pass" required placeholder="Digite a senha..." style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.2); color: var(--text-main);">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">Entrar no Sistema</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- HEADER PRINCIPAL -->
+  <header class="glass">
+    <div class="brand">
+      <i class="fa-solid fa-popcorn"></i> Comida Cinema
+    </div>
+    <div class="header-actions">
+      <span id="current-time" style="font-size: 0.9rem; color: var(--text-muted);"></span>
+      <button id="theme-toggle" class="btn btn-outline" title="Alternar Tema"><i class="fa-solid fa-moon"></i></button>
+      <a href="pedidos-para-fazer.html" class="btn btn-outline"><i class="fa-solid fa-list-check"></i> Cozinha</a>
+      <div id="user-info" style="display: flex; align-items: center; gap: 10px;">
+        <span id="user-display-name" style="font-weight: 600;"></span>
+        <button id="logout-btn" class="btn btn-danger" style="padding: 6px 10px;"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </div>
+      <button id="cart-toggle" class="btn btn-primary">
+        <i class="fa-solid fa-cart-shopping"></i> <span id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container">
+    <!-- BARRA DE PESQUISA E FILTROS -->
+    <div class="controls-bar">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search-input" placeholder="Buscar produtos no cardápio...">
+      </div>
+      <div class="category-pills" id="category-filters">
+        <button class="pill active" data-cat="Todos">Todos</button>
+        <button class="pill" data-cat="Frutas">Frutas</button>
+        <button class="pill" data-cat="Especial">Especial</button>
+        <button class="pill" data-cat="Sobremesas">Sobremesas</button>
+        <button class="pill" data-cat="Molhos">Molhos</button>
+        <button class="pill" data-cat="Biscoitos">Biscoitos</button>
+      </div>
+    </div>
+
+    <!-- GRID DE PRODUTOS -->
+    <div id="products-container" class="products-grid">
+      <!-- Skeletons dinâmicos são inseridos aqui enquanto carrega -->
+    </div>
+  </main>
+
+  <!-- CARRINHO LATERAL (DRAWER) -->
+  <div id="cart-drawer" class="cart-drawer glass">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-basket-shopping"></i> Seu Pedido</h3>
+      <button id="close-cart" class="btn btn-outline" style="border:none;"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <!-- Itens do carrinho inseridos via JS -->
+    </div>
+    <div style="border-top: 1px solid var(--glass-border); padding-top: 15px;">
+      <p style="margin-bottom: 15px; text-align: space-between; display: flex; justify-content: space-between;">
+        <span>Total de Itens:</span> <strong id="cart-total-qty">0</strong>
+      </p>
+      <button id="submit-order-btn" class="btn btn-primary" style="width: 100%; justify-content: center;">Enviar Pedido</button>
+    </div>
+  </div>
+
+  <!-- CONTAINER DE TOASTS -->
+  <div id="toast-container"></div>
+
+  <!-- FIREBASE SDKs (Compat v10) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
