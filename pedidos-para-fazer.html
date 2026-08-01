@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comida Cinema - Gerenciamento de Pedidos</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="glass">
+    <div class="brand">
+      <i class="fa-solid fa-kitchen-set"></i> Cozinha / Pedidos
+    </div>
+    <div class="header-actions">
+      <span id="current-time" style="font-size: 0.9rem; color: var(--text-muted);"></span>
+      <button id="theme-toggle" class="btn btn-outline" title="Alternar Tema"><i class="fa-solid fa-moon"></i></button>
+      <a href="index.html" class="btn btn-primary"><i class="fa-solid fa-utensils"></i> Voltar ao Cardápio</a>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="container">
+    <div class="controls-bar">
+      <h2 style="font-size: 1.5rem;">Fila de Pedidos em Tempo Real</h2>
+      <div class="category-pills" id="order-status-filters">
+        <button class="pill active" data-status="Todos">Todos</button>
+        <button class="pill" data-status="Pendente">🟡 Pendentes</button>
+        <button class="pill" data-status="Em preparo">🔵 Em preparo</button>
+        <button class="pill" data-status="Concluído">🟢 Concluídos</button>
+        <button class="pill" data-status="Cancelado">🔴 Cancelados</button>
+      </div>
+    </div>
+
+    <!-- LISTA DE PEDIDOS -->
+    <div id="orders-container" class="orders-grid">
+      <!-- Pedidos renderizados via JS -->
+    </div>
+  </main>
+
+  <!-- CONTAINER DE TOASTS -->
+  <div id="toast-container"></div>
+
+  <!-- FIREBASE SDKs (Compat v10) -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <script src="firebase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
