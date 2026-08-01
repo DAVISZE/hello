@@ -2,12 +2,12 @@
 
 // ⚠️ ATENÇÃO: Substitua as credenciais abaixo pelas do seu projeto no Firebase Console!
 const firebaseConfig = {
-  apiKey: "SUA_API_KEY_AQUI",
-  authDomain: "SEU_PROJETO.firebaseapp.com",
-  projectId: "SEU_PROJETO_ID",
-  storageBucket: "SEU_PROJETO.appspot.com",
-  messagingSenderId: "SEU_MESSAGING_SENDER_ID",
-  appId: "SEU_APP_ID"
+  apiKey: "AIzaSyBab7cIsYmP9jLnHAeM3N58wsG0BGPCeAY",
+  authDomain: "comida-cinema-app.firebaseapp.com",
+  projectId: "comida-cinema-app",
+  storageBucket: "comida-cinema-app.firebasestorage.app",
+  messagingSenderId: "224765145668",
+  appId: "1:224765145668:web:5795d513b54e47a3604211"
 };
 
 // Inicializa o Firebase
